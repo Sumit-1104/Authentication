@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navigation</title>
+   <style>
+    .navbar{
+    background-color: rgb(25, 25, 25);
+}
+.navbar ul{
+    overflow: auto;
+    color: white;
+}
+.navbar li{
+    float: left;
+    list-style: none;
+    margin: 13px 20px;
+}
+.navbar li a{
+    padding: 13px;
+    text-decoration: none;
+    color: aliceblue;
+}
+.navbar li a :hover{
+    color: rgb(193, 164, 126);
+}
+.search{
+    float: left;
+    color: white;
+    padding: 13px 75px;
+}
+.navbar input{
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 3px 17px;
+    width: 129px;
+}
+   </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul>
+              <li>Navbar</li>
+                {% if user.is_authenticated%}
+                <li><a href="logout">logout</a></li>
+                <li><a href="add">addemployee</a></li>
+                <li><a href="show">getdetails</a></li>
+                
+                {%else%}
+               <li><a href="#">Home</a></li>
+               <li><a href="#">About</a></li>
+               <li><a href="#">Services</a></li>
+               <li><a href="#">Contact</a></li>
+               <li><a href="signup">Signup</a></li>
+               <li><a href="signin">Signin</a></li>
+               <div class="search">
+                  <input type="search" placeholder="search">
+               </div>
+               {%endif%}
+            </ul>
+        </nav>
+    </header>
+</body>
+</html>
+{%block content%}
+{%endblock%}
